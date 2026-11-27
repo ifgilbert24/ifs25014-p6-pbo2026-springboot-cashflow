@@ -192,6 +192,7 @@ pipeline {
                         -x "uploads/*" \
                         -x ".m2/*" \
                         -x ".trivy-cache/*" \
+                        -x "trivy.yaml" \
                         -x "latest-app.zip" \
                         -x "trivy-results.sarif"
 
