@@ -5,7 +5,7 @@ import com.vaadin.flow.component.avatar.Avatar;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.BeforeEnterEvent;
@@ -40,8 +40,8 @@ public class UsersView extends VerticalLayout implements BeforeEnterObserver {
         setPadding(true);
         setSpacing(true);
 
-        H2 heading = new H2("Daftar Pengguna Cashflow");
-        heading.getStyle().set("margin", "0");
+        H1 heading = new H1("Daftar Pengguna Cashflow");
+        heading.getStyle().set("margin", "0").set("font-size", "1.5rem");
 
         GridStyles.apply(grid);
         grid.setHeight("100%");

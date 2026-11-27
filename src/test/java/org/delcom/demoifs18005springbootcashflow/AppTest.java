@@ -1,5 +1,6 @@
 package org.delcom.demoifs18005springbootcashflow;
 
+import com.vaadin.flow.server.AppShellSettings;
 import org.delcom.demoifs18005springbootcashflow.adapter.presenter.FinancePresenter;
 import org.delcom.demoifs18005springbootcashflow.adapter.storage.FileStorage;
 import org.delcom.demoifs18005springbootcashflow.config.AppConfig;
@@ -90,5 +91,10 @@ class AppTest {
         config.uploadsResourceConfigurer(new FileStorage(tempDir.resolve("nonexistent-dir").toString()))
                 .addResourceHandlers(registry);
         verify(registry, org.mockito.Mockito.times(2)).addResourceHandler(anyString());
+
+        AppShellSettings shellSettings = mock(AppShellSettings.class);
+        new App().configurePage(shellSettings);
+        verify(shellSettings).setPageTitle("Cashflow | Catatan Keuangan");
+        verify(shellSettings).addMetaTag(anyString(), anyString());
     }
 }

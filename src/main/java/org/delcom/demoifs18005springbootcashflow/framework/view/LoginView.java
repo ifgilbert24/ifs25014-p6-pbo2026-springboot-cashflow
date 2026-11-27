@@ -4,8 +4,8 @@ import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
-import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
+import com.vaadin.flow.component.html.Main;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
@@ -30,7 +30,7 @@ import org.delcom.demoifs18005springbootcashflow.usecase.AuthUseCase;
  */
 @Route("login")
 @PageTitle("Masuk | Cashflow")
-public class LoginView extends Div implements BeforeEnterObserver {
+public class LoginView extends Main implements BeforeEnterObserver {
 
     private final AuthUseCase authUseCase;
     private final IUserRepository userRepository;
@@ -63,8 +63,8 @@ public class LoginView extends Div implements BeforeEnterObserver {
         loadingBar.setIndeterminate(true);
         loadingBar.setVisible(false);
 
-        H2 heading = new H2("Masuk Cashflow");
-        heading.getStyle().set("margin", "0");
+        H1 heading = new H1("Masuk Cashflow");
+        heading.getStyle().set("margin", "0").set("font-size", "1.5rem");
         Paragraph subtitle = new Paragraph("Kelola catatan pemasukan, pengeluaran, dan saldo Anda.");
         subtitle.getStyle().set("color", "#64748B").set("margin-top", "0.25rem");
 

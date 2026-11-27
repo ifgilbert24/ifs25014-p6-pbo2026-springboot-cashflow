@@ -3,7 +3,7 @@ package org.delcom.demoifs18005springbootcashflow.framework.view;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.notification.Notification;
@@ -63,8 +63,8 @@ public class UserTransactionsView extends VerticalLayout implements BeforeEnterO
         setPadding(true);
         setSpacing(true);
 
-        H2 heading = new H2("Peninjauan Transaksi Pengguna (Read-Only)");
-        heading.getStyle().set("margin", "0");
+        H1 heading = new H1("Peninjauan Transaksi Pengguna (Read-Only)");
+        heading.getStyle().set("margin", "0").set("font-size", "1.5rem");
 
         userSelector.setWidth("min(380px, 100%)");
         userSelector.setItemLabelGenerator(presenter::formatUserSummary);

@@ -7,7 +7,7 @@ import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H2;
+import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
@@ -91,8 +91,8 @@ public class FinanceView extends VerticalLayout implements BeforeEnterObserver {
         setPadding(true);
         setSpacing(true);
 
-        H2 title = new H2("Catatan Keuangan (Cashflow)");
-        title.getStyle().set("margin", "0");
+        H1 title = new H1("Catatan Keuangan (Cashflow)");
+        title.getStyle().set("margin", "0").set("font-size", "1.5rem");
 
         Div summaryGrid = buildSummaryCards();
         HorizontalLayout toolbar = buildToolbar();
@@ -142,18 +142,21 @@ public class FinanceView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     private HorizontalLayout buildToolbar() {
+        searchField.setAriaLabel("Cari keterangan transaksi");
         searchField.setPlaceholder("Cari keterangan transaksi...");
         searchField.setClearButtonVisible(true);
         searchField.setValueChangeMode(ValueChangeMode.LAZY);
         searchField.setWidth("240px");
         searchField.addValueChangeListener(e -> refreshGrid());
 
+        typeFilterBox.setAriaLabel("Filter tipe transaksi");
         typeFilterBox.setItems(TransactionTypeFilter.values());
         typeFilterBox.setItemLabelGenerator(TransactionTypeFilter::label);
         typeFilterBox.setValue(TransactionTypeFilter.ALL);
         typeFilterBox.setWidth("160px");
         typeFilterBox.addValueChangeListener(e -> refreshGrid());
 
+        sortOptionBox.setAriaLabel("Urutkan transaksi");
         sortOptionBox.setItems(SortOption.values());
         sortOptionBox.setItemLabelGenerator(SortOption::label);
         sortOptionBox.setValue(SortOption.NEWEST_FIRST);
