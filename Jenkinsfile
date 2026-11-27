@@ -40,7 +40,9 @@ pipeline {
                     mvn -version
 
                     echo "=== Running Build, Tests & JaCoCo 100% Coverage Check ==="
-                    mvn -B -Dmaven.repo.local=/tmp/.m2/repository clean verify
+                    mkdir -p "$PWD/.m2/repository"
+                    mvn -B -Dmaven.repo.local="$PWD/.m2/repository" clean verify
+                    chmod -R a+rX "$PWD/.m2" || true
 
                     echo "=== Build, Tests & JaCoCo Check Passed ==="
                 '''
@@ -69,6 +71,8 @@ pipeline {
                     set -e
 
                     mkdir -p .trivy-cache || true
+                    rm -rf /tmp/.m2
+                    ln -s "$PWD/.m2" /tmp/.m2
 
                     echo "======================================"
                     echo "        TRIVY SECURITY SCAN"
@@ -83,6 +87,8 @@ pipeline {
                         --cache-dir .trivy-cache \
                         --scanners vuln \
                         --severity HIGH,CRITICAL \
+                        --offline-scan \
+                        --skip-dirs .m2 \
                         --format sarif \
                         --output trivy-results.sarif \
                         --exit-code 1 \
@@ -184,6 +190,7 @@ pipeline {
                         -x ".env" \
                         -x ".env.*" \
                         -x "uploads/*" \
+                        -x ".m2/*" \
                         -x ".trivy-cache/*" \
                         -x "latest-app.zip" \
                         -x "trivy-results.sarif"

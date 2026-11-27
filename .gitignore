@@ -102,11 +102,7 @@ replay_pid*
 .attach_pid*
 
 ### CI/CD (Trivy & Jenkins Package) ###
-.trivy-cache/
-trivy-results.sarif
-latest-app.zip
-
-### CI/CD (Jenkins & Trivy) ###
+.m2/
 .trivy-cache/
 trivy-results.sarif
 latest-app.zip
